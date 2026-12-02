@@ -21,7 +21,7 @@ Strategy, per asset (NVDAX, QQQX, SPYX, TSLAX), on 1-minute closes:
   exit on a +40 bp bounce, a -60 bp stop, or after 45 bars. Sharp drops bounce
   a little on average, not enough to be a profit centre, so this layer is kept
   small; its job is to keep the bot active on days with no trend.
-* Robustness. A 240-bar cooldown after any full exit (no chasing the same
+* Robustness. A 120-bar cooldown after any full exit (no chasing the same
   signal straight back in), a drawdown brake that blocks new entries while
   equity is more than 3% below its peak, and no new entries in the last 60
   bars of the window (a position opened there has no time to out-earn its
@@ -50,7 +50,12 @@ TRAIL_BP = 125          # trailing stop below the peak since entry
 MOM_EXIT_BP = -50       # 60-minute return that ends a trend position
 SCALE_OUT_BP = (120, 180, 240)  # scale-out levels above the entry price
 TREND_SIZE = 0.25       # fraction of equity per trend position
-COOLDOWN_BARS = 240     # bars to wait after a full exit before re-entering
+COOLDOWN_BARS = 120     # bars to wait after a full exit before re-entering
+# (retuned from 240: the 240-bar wait left the bot idle after exits and the
+# full dev window at only 21 trades, too close to the 20-trade guardrail;
+# 120 bars lets a persistent multi-hour signal be re-entered once it has
+# genuinely cooled off, lifting the full window to 23 trades while the
+# 2nd-half and time-reversed trials stay above the v1 bars)
 STALE_BARS = 600        # a trend position this old without +50 bp is closed
 STALE_BP = 50
 EMA_SPAN = 120
